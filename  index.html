@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>My Gym 2027</title>
+<style>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#edf3fb;--muted:#9aabc2;--line:#2a3a52;--accent:#72e0b0;--accent2:#a7f3d0;--warn:#f6c76b;--red:#ff8d8d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c2e,#09111e 60%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;max-width:1000px;margin:auto} .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#062016;display:grid;place-items:center;font-size:23px;font-weight:900}
+h1{font-size:25px;margin:0} .sub{color:var(--muted);margin:4px 0 0;font-size:13px}
+main{max-width:1000px;margin:auto;padding:0 18px 44px}
+.top{display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin:8px 0 16px}
+.panel{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 12px 30px #0002}
+.datebar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.datebar input{flex:1;min-width:150px}
+input,textarea,button{font:inherit}input[type=date],input[type=number],input[type=text],textarea{background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;outline:none}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--accent);color:#062016;font-weight:750;cursor:pointer}
+button.secondary{background:#263750;color:var(--text);border:1px solid var(--line)}button:active{transform:scale(.98)}
+.todaytitle{font-size:21px;font-weight:800;margin:13px 0 2px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.stat{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.big{font-size:30px;font-weight:850;color:var(--accent)}
+.bar{height:9px;background:#26364d;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:var(--accent);width:0%;transition:width .2s}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 2px 10px}h2{font-size:17px;margin:0}.exercise{padding:14px;margin:9px 0;background:#16243a;border:1px solid var(--line);border-radius:14px}
+.ex-top{display:flex;align-items:flex-start;gap:11px}.check{width:23px;height:23px;accent-color:#72e0b0;margin:2px 0 0;flex:none}
+.ex-name{font-weight:750;flex:1}.tag{font-size:11px;color:var(--accent2);background:#1c3b3a;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0 34px}.fields label{font-size:11px;color:var(--muted)}.fields input{margin-top:4px;padding:8px}
+.exercise.done{border-color:#397e69;background:#142c30}.exercise.done .ex-name{text-decoration:line-through;color:#b6d8cb}
+.notes{margin-top:14px}.notes textarea{min-height:72px;resize:vertical}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--accent);color:#062016}.tabs button:not(.active){background:#1d2c42;color:var(--muted);border:1px solid var(--line)}
+.view{display:none}.view.active{display:block}
+.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.daycell{background:#15243a;border:1px solid var(--line);border-radius:9px;min-height:56px;padding:6px;text-align:left;color:var(--text);font-size:12px}.daycell .num{font-weight:800}.daycell .dot{display:block;color:var(--accent);font-size:10px;margin-top:5px}.daycell.selected{outline:2px solid var(--accent)}.daycell.rest{opacity:.55}
+.weeklabels{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--muted);font-size:11px;margin-bottom:5px}
+.summaryrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mini{background:#0e192a;border-radius:12px;padding:12px}.mini strong{display:block;font-size:22px;color:var(--accent)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 10px}
+.hidden{display:none!important}
+@media(max-width:650px){.top{grid-template-columns:1fr}.fields{margin-left:0}.sectionhead{align-items:flex-start}.summaryrow{grid-template-columns:repeat(3,1fr)}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">GYM</div><div><h1>My Gym Tracker <span style="color:var(--accent)">2027</span></h1><p class="sub">Your plan. Your progress. One day at a time.</p></div></div></header>
+<main>
+<div class="top">
+ <section class="panel">
+  <div class="small">SELECT WORKOUT DATE</div>
+  <div class="datebar" style="margin-top:7px"><input id="date" type="date" min="2027-01-01" max="2027-12-31"><button class="secondary" id="todayBtn">Today</button></div>
+  <div class="todaytitle" id="dayTitle">Loading…</div><div class="muted" id="workoutTitle"></div>
+ </section>
+ <section class="panel">
+  <div class="stat"><span class="small">DAILY COMPLETION</span><span class="big" id="percent">0%</span></div>
+  <div class="bar"><span id="progressBar"></span></div>
+  <div class="small" style="margin-top:9px" id="progressText">0 of 0 exercises completed</div>
+ </section>
+</div>
+<div class="tabs">
+ <button class="active" data-tab="workout">Today's workout</button>
+ <button data-tab="calendar">Calendar</button>
+ <button data-tab="summary">Progress</button>
+</div>
+<section id="workout" class="view active">
+ <div class="sectionhead"><div><h2>Exercises for this day</h2><div class="small">Tick an exercise when you finish it. Your entries save automatically on this device.</div></div><button class="secondary" id="resetDay">Reset day</button></div>
+ <div id="exerciseList"></div>
+ <div class="panel notes"><label class="small" for="dayNotes">WORKOUT NOTES</label><textarea id="dayNotes" placeholder="How did the workout feel? Any notes…"></textarea></div>
+</section>
+<section id="calendar" class="view">
+ <div class="sectionhead"><div><h2>2027 calendar</h2><div class="small">Select any date to see its planned workout.</div></div><div style="display:flex;gap:6px"><button class="secondary" id="prevMonth">‹</button><button class="secondary" id="nextMonth">›</button></div></div>
+ <h2 id="monthName" style="margin:10px 0"></h2>
+ <div class="weeklabels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+ <div class="monthgrid" id="monthGrid"></div>
+</section>
+<section id="summary" class="view">
+ <div class="sectionhead"><div><h2>Your progress</h2><div class="small">Based on workout days marked in this app.</div></div></div>
+ <div class="summaryrow">
+  <div class="mini"><span class="small">Completed days</span><strong id="daysDone">0</strong></div>
+  <div class="mini"><span class="small">Exercises done</span><strong id="exDone">0</strong></div>
+  <div class="mini"><span class="small">Workout days</span><strong>312</strong></div>
+ </div>
+ <div class="panel" style="margin-top:14px"><h2>Monthly completion</h2><div id="monthly" style="margin-top:12px"></div></div>
+ <div class="panel" style="margin-top:14px"><h2>Backup your data</h2><p class="small">Export a backup before changing browser or device. Import it later to restore your tracker.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="exportBtn">Export backup</button><button class="secondary" id="importBtn">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></div>
+</section>
+<footer>Free offline tracker · Data stays in this browser on this device. Export a backup to keep it safe.</footer>
+</main>
+<script>
+const plan={
+ Monday:{title:"Chest + Tricep",items:[
+ ["Chest","Dumbbell bench press",3,"12–16 reps"],["Chest","Inclined dumbbell bench press",3,"12–16 reps"],["Chest","Declined dumbbell bench press",3,"12–16 reps"],["Chest","Pec deck (chest fly machine)",3,"12–16 reps"],["Tricep","Tricep rope extension",3,"12–16 reps"],["Tricep","Single-arm overhead dumbbell tricep extension",3,"12–16 reps"]]},
+ Tuesday:{title:"Back + Bicep + Traps",items:[
+ ["Back","Close-grip pull-ups",2,"To failure"],["Back","Shoulder-level grip lat pulldown",3,"12–16 reps"],["Back","Bent-over barbell rows (reverse grip)",3,"12–16 reps"],["Back","Seated cable rows (wide grip, heavy)",3,"12–16 reps"],["Back","T-bar rows",3,"12–16 reps"],["Bicep","Z-bar bicep curls",3,"12–16 reps"],["Bicep","Z-bar reverse-grip bicep curls",3,"12–16 reps"],["Traps","Shrugs",3,"20 reps"]]},
+ Wednesday:{title:"Shoulder + Forearm",items:[
+ ["Shoulder","Lateral raises",3,"12–16 reps"],["Shoulder","Front raises (bar/rod)",3,"12–16 reps"],["Shoulder","Overhead dumbbell or barbell press",3,"12–16 reps"],["Shoulder","Rear-delt fly",3,"12–16 reps"],["Shoulder","Upright rows",3,"12–16 reps"],["Forearm","Wrist curls",3,"12–16 reps"],["Forearm","Reverse wrist curls",3,"12–16 reps"]]},
+ Thursday:{title:"Abs + Cardio",items:[
+ ["Abs","Slow mountain climbers",4,"30 reps"],["Abs","Leg raises",4,"10 reps"],["Abs","Cable ab pulldown",4,"20 reps"],["Abs","Hanging leg raises",4,"15 reps"],["Abs","Single-side plate bends (each side)",4,"20 each side"],["Cardio","Cardio (your choice)",1,"Record duration/type in notes"]]},
+ Friday:{title:"Chest + Back",items:[
+ ["Chest","Inclined bench press",2,"12–16 reps"],["Chest","Flat/normal bench press",2,"12–16 reps"],["Chest","Declined bench press",2,"12–16 reps"],["Chest","Chest fly",3,"12–16 reps"],["Back","Shoulder-level grip lat pulldown",2,"12–16 reps"],["Back","Close-grip lat pulldown",2,"12–16 reps"],["Back","Shoulder-level grip seated cable rows",2,"12–16 reps"],["Back","Close-grip seated cable rows",2,"12–16 reps"]]},
+ Saturday:{title:"Arms (Bicep + Tricep)",items:[
+ ["Bicep","Z-bar bicep curls",3,"12–16 reps"],["Bicep","Z-bar reverse-grip bicep curls",3,"12–16 reps"],["Bicep","Inclined dumbbell bicep curls",3,"12–16 reps"],["Tricep","Tricep rope extension",3,"12–16 reps"],["Tricep","Single-arm overhead dumbbell tricep extension",3,"12–16 reps"],["Tricep","Lying bar/rod tricep extension",3,"12–16 reps"]]}
+};
+const names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const key="myGymTracker2027_v1";
+let store={};try{store=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const $=id=>document.getElementById(id);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse=s=>{let [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+let selected="2027-01-01",monthCursor=new Date(2027,0,1);
+function save(){localStorage.setItem(key,JSON.stringify(store));}
+function dataFor(date){return store[date]||(store[date]={items:{},notes:""});}
+function getPlan(date){return plan[names[parse(date).getDay()]]||null;}
+function render(){
+ const d=parse(selected),day=names[d.getDay()],p=getPlan(selected),data=dataFor(selected);
+ $("dayTitle").textContent=d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("workoutTitle").textContent=p?p.title:"Rest day — recover and get ready for next week";
+ $("date").value=selected;
+ $("dayNotes").value=data.notes||"";
+ const list=$("exerciseList");list.innerHTML="";
+ if(!p){list.innerHTML='<div class="panel"><div style="font-size:28px">🛌</div><h2>Rest and recovery</h2><p class="muted">No scheduled workout today. Take a recovery day, hydrate and sleep well.</p></div>';}
+ else p.items.forEach((it,i)=>{
+  const [group,name,sets,reps]=it,entry=data.items[i]||{},done=!!entry.done;
+  const card=document.createElement("div");card.className="exercise"+(done?" done":"");
+  card.innerHTML=`<div class="ex-top"><input class="check" type="checkbox" ${done?"checked":""} aria-label="Mark ${name} completed"><div class="ex-name">${name}<div class="small">${group}</div></div><span class="tag">${sets} sets · ${reps}</span></div><div class="fields"><label>Sets done<input type="number" min="0" max="20" data-field="sets" value="${entry.sets??sets}"></label><label>Reps<input type="text" data-field="reps" value="${esc(entry.reps??"")}" placeholder="e.g. 14, 12, 12"></label><label>Weight (kg)<input type="number" min="0" step="0.5" data-field="weight" value="${entry.weight??""}" placeholder="Optional"></label></div>`;
+  card.querySelector(".check").addEventListener("change",e=>{const x=dataFor(selected);x.items[i]={...(x.items[i]||{}),done:e.target.checked};save();render();});
+  card.querySelectorAll("[data-field]").forEach(inp=>inp.addEventListener("change",()=>{const x=dataFor(selected);x.items[i]={...(x.items[i]||{}),[inp.dataset.field]:inp.value};save();updateProgress();}));
+  list.appendChild(card);
+ });
+ updateProgress();renderSummary();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function updateProgress(){
+ const p=getPlan(selected),data=dataFor(selected),total=p?p.items.length:0,done=p?p.items.filter((x,i)=>data.items[i]?.done).length:0,pct=total?Math.round(done/total*100):0;
+ $("percent").textContent=pct+"%";$("progressBar").style.width=pct+"%";$("progressText").textContent=total?`${done} of ${total} exercises completed`:"Rest day";
+}
+function renderCalendar(){
+ const y=monthCursor.getFullYear(),m=monthCursor.getMonth();$("monthName").textContent=monthCursor.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),grid=$("monthGrid");grid.innerHTML="";
+ for(let i=0;i<offset;i++){let blank=document.createElement("div");grid.appendChild(blank);}
+ for(let n=1;n<=days;n++){let d=new Date(y,m,n,12),s=iso(d),p=getPlan(s),x=dataFor(s),total=p?p.items.length:0,done=p?p.items.filter((a,i)=>x.items[i]?.done).length:0;
+  let b=document.createElement("button");b.className="daycell"+(s===selected?" selected":"")+(!p?" rest":"");
+  b.innerHTML=`<span class="num">${n}</span><span class="dot">${!p?"Rest":total&&done===total?"✓ Done":done?done+"/"+total:"Workout"}</span>`;
+  b.addEventListener("click",()=>{selected=s;render();switchTab("workout");});grid.appendChild(b);
+ }
+}
+function renderSummary(){
+ let doneDays=0,exDone=0,monthly=[];
+ for(let m=0;m<12;m++){let md=0,me=0;
+  for(let n=1;n<=new Date(2027,m+1,0).getDate();n++){let s=iso(new Date(2027,m,n,12)),p=getPlan(s);if(!p)continue;let x=dataFor(s),c=p.items.filter((a,i)=>x.items[i]?.done).length;me+=c;exDone+=c;if(c===p.items.length&&p.items.length){md++;doneDays++;}}
+  monthly.push({name:new Date(2027,m,1).toLocaleDateString("en",{month:"long"}),done:md});
+ }
+ $("daysDone").textContent=doneDays;$("exDone").textContent=exDone;
+ $("monthly").innerHTML=monthly.map(x=>`<div style="display:grid;grid-template-columns:85px 1fr 25px;gap:8px;align-items:center;margin:9px 0"><span class="small">${x.name}</span><div class="bar"><span style="width:${Math.round(x.done/26*100)}%"></span></div><b style="font-size:12px">${x.done}</b></div>`).join("");
+}
+function switchTab(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));if(id==="calendar")renderCalendar();if(id==="summary")renderSummary();}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+$("date").addEventListener("change",e=>{if(e.target.value){selected=e.target.value;monthCursor=parse(selected);render();}});
+$("todayBtn").addEventListener("click",()=>{let now=new Date(),s=now.getFullYear()===2027?iso(now):"2027-01-01";selected=s;monthCursor=parse(s);render();});
+$("dayNotes").addEventListener("input",e=>{dataFor(selected).notes=e.target.value;save();});
+$("resetDay").addEventListener("click",()=>{if(confirm("Clear all exercise ticks, weights, reps and notes for this date?")){store[selected]={items:{},notes:""};save();render();}});
+$("prevMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()-1);if(monthCursor.getFullYear()!==2027)monthCursor=new Date(2027,11,1);renderCalendar();});
+$("nextMonth").addEventListener("click",()=>{monthCursor.setMonth(monthCursor.getMonth()+1);if(monthCursor.getFullYear()!==2027)monthCursor=new Date(2027,0,1);renderCalendar();});
+$("exportBtn").addEventListener("click",()=>{let blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-gym-tracker-2027-backup.json";a.click();URL.revokeObjectURL(a.href);});
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v||typeof v!=="object")throw 0;store=v;save();render();alert("Backup restored.");}catch(err){alert("That backup file could not be read.");}e.target.value="";});
+let now=new Date();selected=now.getFullYear()===2027?iso(now):"2027-01-01";monthCursor=parse(selected);render();
+</script>
+</body></html>
